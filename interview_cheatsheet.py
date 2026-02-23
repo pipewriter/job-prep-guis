@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Interview cheat sheet popout for Slack Desktop Engineer role."""
 
+import os
 import tkinter as tk
 from tkinter import ttk
 
 
 def build_gui():
-    root = tk.Tk()
+    root = tk.Tk(className="slack-interview-prep")
     root.title("Slack Desktop Engineer - Interview Cheat Sheet")
     root.geometry("780x700")
     root.configure(bg="#1a1a2e")
     root.attributes("-topmost", True)
+    icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "interview.png")
+    if os.path.exists(icon_path):
+        root.iconphoto(True, tk.PhotoImage(file=icon_path))
 
     style = ttk.Style()
     style.theme_use("clam")

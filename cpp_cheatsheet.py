@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """C++ cheat sheet tailored to Chromium/Electron/V8 desktop development."""
 
+import os
 import tkinter as tk
 from tkinter import ttk
 
 
 def build_gui():
-    root = tk.Tk()
+    root = tk.Tk(className="slack-cpp")
     root.title("C++ Cheat Sheet - Chromium / V8 / Electron")
     root.geometry("840x720")
     root.configure(bg="#0d1117")
     root.attributes("-topmost", True)
+    icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "cpp.png")
+    if os.path.exists(icon_path):
+        root.iconphoto(True, tk.PhotoImage(file=icon_path))
 
     style = ttk.Style()
     style.theme_use("clam")

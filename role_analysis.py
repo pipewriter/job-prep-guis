@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Analysis of what this role actually is and why it exists."""
 
+import os
 import tkinter as tk
 from tkinter import ttk
 
 
 def build_gui():
-    root = tk.Tk()
+    root = tk.Tk(className="slack-role-analysis")
     root.title("What Is This Role, Actually? - Slack Desktop Engineer")
     root.geometry("860x740")
     root.configure(bg="#0d1117")
     root.attributes("-topmost", True)
+    icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "role.png")
+    if os.path.exists(icon_path):
+        root.iconphoto(True, tk.PhotoImage(file=icon_path))
 
     style = ttk.Style()
     style.theme_use("clam")
