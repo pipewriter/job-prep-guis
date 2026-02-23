@@ -88,10 +88,24 @@ def build_gui():
         for item in items:
             row = tk.Frame(parent, bg=CARD)
             row.pack(fill="x", padx=20, pady=1)
-            tk.Label(row, text="\u25b8", fg=bullet_color, bg=CARD,
-                     font=("Segoe UI", 10)).pack(side="left", anchor="n", padx=(0, 6))
-            tk.Label(row, text=item, font=("Segoe UI", 10), fg=TEXT, bg=CARD,
-                     wraplength=650, justify="left", anchor="nw").pack(side="left", fill="x")
+            var = tk.BooleanVar(value=False)
+            cb = tk.Checkbutton(row, variable=var, bg=CARD, activebackground=CARD,
+                                selectcolor=CARD, highlightthickness=0, bd=0)
+            cb.pack(side="left", anchor="n")
+            bl = tk.Label(row, text="\u25b8", fg=bullet_color, bg=CARD,
+                     font=("Segoe UI", 10))
+            bl.pack(side="left", anchor="n", padx=(0, 6))
+            tl = tk.Label(row, text=item, font=("Segoe UI", 10), fg=TEXT, bg=CARD,
+                     wraplength=620, justify="left", anchor="nw")
+            tl.pack(side="left", fill="x")
+            def _tog(bl=bl, tl=tl, bc=bullet_color, v=var):
+                if v.get():
+                    tl.configure(fg=MUTED, font=("Segoe UI", 10, "overstrike"))
+                    bl.configure(fg=MUTED)
+                else:
+                    tl.configure(fg=TEXT, font=("Segoe UI", 10))
+                    bl.configure(fg=bc)
+            var.trace_add("write", lambda *a, t=_tog: t())
 
     # --- Tab 1: What They Care About ---
     tab1_frame, tab1 = make_tab(notebook, CARD)
